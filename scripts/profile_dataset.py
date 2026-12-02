@@ -5,7 +5,8 @@ DATA_PATH = Path("data/raw")
 
 chaves_compostas = {
     "data/raw/olist_order_items_dataset.csv": ["order_id", "order_item_id"],
-    "data/raw/olist_order_payments_dataset.csv": ["order_id", "payment_sequential"]
+    "data/raw/olist_order_payments_dataset.csv": ["order_id", "payment_sequential"],
+    "data/raw/olist_order_reviews_dataset.csv": ["review_id","order_id"]
 }
 
 # UNICIDADE
@@ -64,15 +65,10 @@ print("       GRANULARIDADE      ")
 print("--------------------------")
 
 # Quantos itens existem, em média, por pedido?
-qtdPedidos = len(order_items_df.groupby("order_id").size()) #buscando na tabela de itens, visto que na tabela de pedidos existem pedidos que não foram concluidos
-qtdItens = order_items_df.groupby("order_id").size().sum()
-mediaItens = qtdItens / qtdPedidos
-print(f"\nMedia de itens por pedido: {mediaItens}")
+pagamentos_por_pedido = payments_df.groupby("order_id").size()
+media_pagamentos = pagamentos_por_pedido.mean()
+print(media_pagamentos)
 
-# Quantos pagamentos existem, em média, por pedido?
-qtdPagamentos  = payments_df["order_id"].value_counts().sum()
-mediaPagamentos = qtdPagamentos / qtdPedidos
-print(f"\nMedia de pagamentos por pedido: {mediaPagamentos}")
 
 # Quantidade de itens por pedido
 itens_por_pedido = (order_items_df.groupby("order_id").size())
@@ -86,3 +82,7 @@ print("\nDistribuição de pagamentos por pedido:")
 print(pagamentos_por_pedido.describe())
 print("Pedidos com mais de um pagamento:",(pagamentos_por_pedido > 1).sum())
 print("Máximo de pagamentos em um pedido:",pagamentos_por_pedido.max())
+
+print("Apenas um teste")
+reviews_df = pd.read_csv("data/raw/olist_order_reviews_dataset.csv")
+print(reviews_df[["review_id", "order_id"]].duplicated().sum())
