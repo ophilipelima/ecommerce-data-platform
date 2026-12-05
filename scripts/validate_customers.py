@@ -2,7 +2,7 @@ import pandas as pd
 from pathlib import Path
 import pandera.pandas as pa
 
-from contracts.customers_contract import validate_orders
+from contracts.customers_contract import validate_customers 
 
 ROOT_PATH = Path(__file__).resolve().parents[1]
 
@@ -10,7 +10,7 @@ FILE_PATH = (
     ROOT_PATH
     / "data"
     / "raw"
-    / "customers_contract.csv"
+    / "olist_customers_dataset.csv"
 )
 
 def main():
@@ -24,10 +24,10 @@ def main():
         }
     )
 
-    # 3. Validação do contrato
+    # 2. Validação do contrato
     try:
 
-        validated_df = validate_orders(df)
+        validated_df = validate_customers(df)
 
         print("Data Contract aprovado!")
         print(f"Registros validados: {len(validated_df)}")
