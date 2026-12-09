@@ -1,12 +1,13 @@
 import pandera.pandas as pa
 
-ORDER_SCHEMA = pa.DataFrameSchema(
+CUSTOMERS_SCHEMA = pa.DataFrameSchema(
 
     columns={
 
-        "custumer_id": pa.Column(
+        "customer_id": pa.Column(
             str,
-            nullable=False
+            nullable=False,
+            unique=True
         ),
 
         "customer_unique_id": pa.Column(
@@ -36,8 +37,9 @@ ORDER_SCHEMA = pa.DataFrameSchema(
 
 )
 
-def validate_customers(df):
-    validated_df = ORDER_SCHEMA.validate(
+def validate_df(df):
+    validated_df = CUSTOMERS_SCHEMA.validate(
         df,
         lazy=True
     )
+    return validated_df
