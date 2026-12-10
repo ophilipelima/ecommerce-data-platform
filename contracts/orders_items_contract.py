@@ -1,0 +1,49 @@
+import pandera.pandas as pa
+
+ORDERS_ITEMS_SCHEMA = pa.DataFrameSchema(
+
+    columns={
+
+        "order_id": pa.Column(
+            str,
+            nullable=False
+        ),
+
+        "order_item_id": pa.Column(
+            int,
+            nullable=False
+        ),
+
+        "product_id": pa.Column(
+            str,
+            nullable=False
+        ),
+
+        "seller_id": pa.Column(
+            str,
+            nullable=False
+        ),
+
+        "shippiong_limit_date": pa.Column(
+            pa.DateTime, 
+            nullable=False
+        ),
+
+        "price": pa.Column(
+            float,
+            nullable=False
+        ),
+
+        "freight_value": pa.Column(
+            float,
+            nullable=False
+        )
+    },
+
+    #chave composta
+    unique=["order_id","order_item_id"],
+
+    strict=True,
+    
+    coerce=False
+)
