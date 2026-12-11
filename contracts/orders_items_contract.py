@@ -24,7 +24,7 @@ ORDERS_ITEMS_SCHEMA = pa.DataFrameSchema(
             nullable=False
         ),
 
-        "shippiong_limit_date": pa.Column(
+        "shipping_limit_date": pa.Column(
             pa.DateTime, 
             nullable=False
         ),
@@ -47,3 +47,11 @@ ORDERS_ITEMS_SCHEMA = pa.DataFrameSchema(
     
     coerce=False
 )
+
+def validate_items(df):
+    
+    validated = ORDERS_ITEMS_SCHEMA.validate(
+        df
+    )
+    return validated
+
