@@ -31,12 +31,14 @@ ORDERS_ITEMS_SCHEMA = pa.DataFrameSchema(
 
         "price": pa.Column(
             float,
-            nullable=False
+            nullable=False, 
+            checks=pa.Check.ge(0)
         ),
 
         "freight_value": pa.Column(
             float,
-            nullable=False
+            nullable=False,
+            checks=pa.Check.ge(0)
         )
     },
 
