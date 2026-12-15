@@ -1,5 +1,6 @@
 import pytest
 import pandas as pd
+from pandas.testing import assert_frame_equal
 from contracts.referential_integrity import validate_referential_integrity
 
 @pytest.fixture
@@ -11,7 +12,7 @@ def orders_and_customers_df():
     )
 
     customers_df = pd.DataFrame({
-        "curstomer_id": ["customer1", "customer2", "customer3", "customer4"]
+        "customer_id": ["customer1", "customer2", "customer3", "customer4"]
     })
 
     return orders_df, customers_df
@@ -20,7 +21,30 @@ def test_referetial_integrity_passed(orders_and_customers_df):
 
     orders_df, customers_df = orders_and_customers_df
 
-    assert len(orders_df) == 4
-    assert len(customers_df) == 4
+    result = validate_referential_integrity(orders_df, customers_df, column="customer_id", relationship="orders -> customers")
+
+    assert result["status"] == "PASSED"
+
+def test_referential_integrity_fail(orders_and_customers_df):
+    
+    orders_df, customers_df = orders_and_customers_df
+    customers_fail_df = customers_df.drop([0, 1])
+
+    result = validate_referential_integrity(orders_df, customers_fail_df, column="customer_id", relationship="orders -> customers")
+
+    expected_invalid = pd.DataFrame({
+        "order_id": ["order1", "order2"],
+        "customer_id": ["customer1", "customer2"],
+        })
+     
+    assert result["status"] == "FAILED"
+    assert result["relationship"] == "orders -> customers"
+    assert result["invalid_count"] == 2
+    assert result["invalid_percentage"] == 50.0
+    assert_frame_equal(result["invalid_records"], expected_invalid)
+
+    
+
+
     
 
