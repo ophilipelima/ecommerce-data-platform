@@ -22,6 +22,9 @@ def read_df(file_name: str) -> pd.DataFrame:
 
 
 def validate_referential_integrity(df1: pd.DataFrame, df2: pd.DataFrame, column: str, relationship: str) -> dict:
+    """
+        df1: tabela que contém a chave extrangeira(FK)
+    """
 
     if column not in df1.columns:
         raise KeyError(f"A coluna '{column}' não encontrada em df1")
@@ -57,5 +60,17 @@ def validate_ri_orders_to_customers() -> dict:
 
     return output
 
+def validate_ri_items_to_order() -> dict:
+
+    orders_df = read_df("olist_orders_dataset.csv")
+    order_items_df= read_df("olist_order_items_dataset.csv")
+
+    return validate_referential_integrity(
+        df1=order_items_df,
+        df2=orders_df,
+        column="order_id",
+        relationship="order_items -> orders",
+    )
+
 if __name__ == "__main__": 
-    print(validate_ri_orders_to_customers())
+    print(validate_ri_items_to_order())
