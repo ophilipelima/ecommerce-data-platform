@@ -1,5 +1,4 @@
 import pandera.pandas as pa
-import pandas as pd
 
 PAYMENTS_CONTRACT = pa.DataFrameSchema(
     columns= {
