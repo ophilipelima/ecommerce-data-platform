@@ -57,6 +57,7 @@ PRODUCTS_CONTRACT = pa.DataFrameSchema(
 def valid_contract(df):
 
     validated = PRODUCTS_CONTRACT.validate(
-        df
+        df,
+        lazy=True
     )
     return validated

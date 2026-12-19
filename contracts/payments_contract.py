@@ -43,6 +43,7 @@ PAYMENTS_CONTRACT = pa.DataFrameSchema(
 def valid_schema(df):
 
     validated = PAYMENTS_CONTRACT.validate(
-        df
+        df,
+        lazy=True
     )
     return validated

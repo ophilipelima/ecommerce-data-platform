@@ -53,7 +53,8 @@ ORDERS_ITEMS_SCHEMA = pa.DataFrameSchema(
 def validate_items(df):
     
     validated = ORDERS_ITEMS_SCHEMA.validate(
-        df
+        df,
+        lazy=True
     )
     return validated
 
