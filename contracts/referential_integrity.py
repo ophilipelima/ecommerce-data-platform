@@ -44,7 +44,7 @@ def validate_referential_integrity(df1: pd.DataFrame, df2: pd.DataFrame, column:
     total_rows = len(df1)
     invalid_count = len(invalid_rows)
     invalid_percentage = (invalid_count / total_rows) * 100 if total_rows > 0 else 0.0
-    status = "FAILED" if invalid_count > 1 else "PASSED"
+    status = "FAILED" if invalid_count > 0 else "PASSED"
 
     return {
             "status": status,
@@ -114,7 +114,7 @@ def validate_ri_reviews_to_orders() -> dict:
         relationship="reviews -> orders"
     )
 
-def validate_ri_items_products() -> dict:
+def validate_ri_items_to_products() -> dict:
 
     order_items_df = read_df("olist_order_items_dataset.csv")
     products_df = read_df("olist_products_dataset.csv")
@@ -127,5 +127,5 @@ def validate_ri_items_products() -> dict:
     )
 
 
-# if __name__ == "__main__": 
-#     print(validate_ri_items_to_order())
+if __name__ == "__main__": 
+    print(validate_ri_payments_to_orders())
