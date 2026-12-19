@@ -1,7 +1,9 @@
 import pytest
 import pandas as pd
 from pandas.testing import assert_frame_equal
-from contracts.referential_integrity import validate_referential_integrity
+from contracts.referential_integrity import (
+    validate_referential_integrity
+    )
 
 @pytest.fixture
 def orders_and_customers_df():
