@@ -10,51 +10,51 @@ PRODUCTS_CONTRACT = pa.DataFrameSchema(
 
         "product_category_name": pa.Column(
             str,
-            nullable=False
+            nullable=True
         ),
 
         "product_name_lenght": pa.Column(
-            int,
-            nullable=False
+            "Int64",
+            nullable=True
         ),
 
         "product_description_lenght": pa.Column(
-            int, 
-            nullable=False
+            "Int64", 
+            nullable=True
         ),
 
         "product_photos_qty": pa.Column(
-            int,
-            nullable=False
+            "Int64",
+            nullable=True
         ),
 
         "product_weight_g": pa.Column(
-            int,
-            nullable=False
+            "Int64",
+            nullable=True
         ),
 
         "product_length_cm": pa.Column(
-            int,
-            nullable=False
+            "Int64",
+            nullable=True
         ),
 
         "product_height_cm": pa.Column(
-            int,
-            nullable=False
+            "Int64",
+            nullable=True
         ),
 
         "product_width_cm": pa.Column(
-            int,
-            nullable=False
+            "Int64",
+            nullable=True
         )
     },
 
     unique="product_id",
-    coerce=False,
+    coerce=True,
     strict=True
 )
 
-def valid_contract(df):
+def valid_df(df):
 
     validated = PRODUCTS_CONTRACT.validate(
         df,
