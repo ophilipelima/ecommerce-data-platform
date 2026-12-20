@@ -28,7 +28,7 @@ SELLERS_CONTRACT = pa.DataFrameSchema(
     strict=True
 )
 
-def valid_contract(df):
+def valid_df(df):
 
     validated = SELLERS_CONTRACT.validate(
         df,
